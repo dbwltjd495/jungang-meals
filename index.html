@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#14151b">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>부산중앙고등학교 | 오늘의 급식</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="style.css"><script src="sample-data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#menu-section">메뉴로 바로가기</a>
+<nav class="wrap top-nav" aria-label="주요 메뉴"><a class="brand" href="#">중앙.급식</a><a href="#menu-section">오늘의 식단 ↗</a></nav>
+<main>
+<header class="hero"><div class="wrap hero-inner"><div>
+<p id="school-name" class="school">부산중앙고등학교</p>
+<h1>오늘 뭐 먹지?<br>답은, 오늘의 급식.</h1>
+<p class="intro">수업 사이, 식사 전.<br>중앙고의 하루 식단을 한눈에 확인하세요.</p>
+<a class="cta" href="#menu-section">오늘 메뉴 확인하기 <span aria-hidden="true">↓</span></a>
+<p class="hero-note">나이스 교육정보 개방 포털 제공</p>
+</div><div class="hero-visual" aria-hidden="true"><div class="visual-top"><span>JUNGANG DAILY MEAL</span><span>↗</span></div><div class="tray"><div class="tray-top"><i></i><i></i><i></i></div><div class="tray-bottom"><div class="rice">✳</div><div class="soup">◌</div></div></div><strong>잘 먹고, 더 힘차게.</strong><p>BREAKFAST · LUNCH · DINNER</p></div></div></header>
+<section class="facts-section" aria-label="급식 안내"><div class="wrap facts"><div><strong>03<small>끼니</small></strong><p>조식부터 석식까지 한곳에</p></div><div><strong>05<small>분</small></strong><p>페이지를 보는 동안 자동 갱신</p></div><div><strong>kcal</strong><p>메뉴와 함께 확인하는 칼로리</p></div></div></section>
+<section id="menu-section" class="menu-section"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">TODAY’S MENU</p><h2>오늘의 든든한 한 끼.</h2></div><p>조식 · 중식 · 석식<br>메뉴부터 칼로리까지 확인하세요.</p></div>
+<div class="date-bar" aria-label="조회 날짜">
+  <div class="date-heading"><span id="date-label" class="label">오늘의 식단</span><time id="today"></time></div>
+  <div class="date-controls"><button id="previous-date" type="button" aria-label="하루 전 급식">◀</button><input id="meal-date" type="date" min="1900-01-01" max="9999-12-31" aria-label="급식 조회 날짜"><button id="next-date" type="button" aria-label="하루 뒤 급식">▶</button></div>
+  <button id="refresh" type="button">새로고침 ↻</button>
+</div>
+<div class="week-bar"><div id="week-days" class="week-days" role="group" aria-label="선택한 날짜가 속한 주의 급식"></div><button id="go-today" type="button">오늘</button></div>
+<details class="allergy-settings">
+  <summary>⚠️ 내 알레르기</summary>
+  <p id="allergy-help">해당하는 항목을 체크하면 같은 알레르기 번호가 있는 메뉴를 강조합니다. 선택은 이 브라우저에 저장됩니다.</p>
+  <fieldset><legend>내 알레르기 선택 (여러 개 선택 가능)</legend><div id="allergy-options" class="allergy-options"></div></fieldset>
+  <p id="allergy-status" role="status" aria-live="polite"></p>
+  <p class="allergy-note">나이스에 등록된 알레르기 정보를 기준으로 표시합니다. 실제 섭취 전에는 학교 급식 안내도 확인해 주세요.</p>
+</details>
+<p id="status" role="status" aria-live="polite">급식 정보를 불러오는 중입니다.</p>
+<section id="meals" class="meals" aria-label="끼니별 급식" aria-busy="true"></section>
+<p class="menu-note">메뉴 옆 숫자는 나이스에서 제공하는 알레르기 표시입니다.</p></div></section>
+<section class="closing"><div class="wrap"><p class="eyebrow">YOUR DAILY ROUTINE</p><h2>식사 전 한 번,<br>오늘의 메뉴를 확인하세요.</h2><p>학교에서 등록한 식단을 나이스에서 가져옵니다.</p><a class="cta" href="#menu-section">급식 메뉴 보러 가기 <span aria-hidden="true">↑</span></a></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#">중앙.급식</a><div><p>자료 제공 · <a href="https://open.neis.go.kr/" target="_blank" rel="noopener noreferrer">나이스 교육정보 개방 포털 ↗</a></p><p>급식식단정보 · 5분마다 자동 갱신</p></div></footer>
+<details class="wrap settings">
+  <summary>⚙️ 설정</summary>
+  <form id="settings-form">
+    <label for="api-key">나이스 인증키</label>
+    <p id="key-help">이 사이트의 이 브라우저에만 저장됩니다. 급식 조회 시 나이스 API로 전송하며, 키가 없으면 키 없이 조회합니다. 빈칸으로 저장하면 기존 키가 삭제됩니다.</p>
+    <input id="api-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="key-help" placeholder="인증키 입력">
+    <div class="settings-actions"><button type="submit">저장</button><button id="delete-key" type="button">저장된 키 삭제</button></div>
+    <p id="settings-status" role="status" aria-live="polite"></p>
+  </form>
+</details>
+<aside class="sticky-bar" aria-label="급식 바로가기"><div class="wrap sticky-inner"><div><strong>오늘의 급식</strong><span>중앙고의 하루 식단을 한눈에</span></div><a class="cta" href="#menu-section">메뉴 확인하기 <span aria-hidden="true">↑</span></a></div></aside>
+</body></html>
